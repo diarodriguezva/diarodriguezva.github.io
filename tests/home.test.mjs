@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { denylist, PHONE } from './private.mjs';
 
 const home = () => readFileSync('dist/index.html', 'utf8');
@@ -13,13 +13,6 @@ test('home shows the current role and location', () => {
 
 test('home embeds the three chosen Dexterity videos', () => {
   for (const id of ['upHFSRLDtXI', 'cNbGmvtKjuM', 'UCvhvibpInY']) assert.match(home(), new RegExp(`data-id="${id}"`));
-});
-
-test('home embeds the two Dexterity Shorts as vertical players with local thumbnails', () => {
-  for (const id of ['7SpSg8ZKKbM', 'HRluskVL1pw']) {
-    assert.match(home(), new RegExp(`class="yt vertical[^"]*" data-id="${id}"`));
-    assert.ok(existsSync(`public/yt/${id}.jpg`), `thumbnail for ${id} missing`);
-  }
 });
 
 test('home links to CV, Scholar, LinkedIn and email, not GitHub', () => {

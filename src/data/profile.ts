@@ -39,10 +39,6 @@ export const industry = {
     { id: 'cNbGmvtKjuM', title: 'Introducing Mech' },
     { id: 'UCvhvibpInY', title: 'Getting to 99% with Physical AI' },
   ],
-  shorts: [
-    { id: '7SpSg8ZKKbM', title: 'Never been picked before. Beyond spec. No sweat.' },
-    { id: 'HRluskVL1pw', title: "We're here to give your warehouse a hand" },
-  ],
   patentSlug: 'multi-robot-pick-and-place',
 };
 

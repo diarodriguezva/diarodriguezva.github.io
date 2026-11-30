@@ -26,14 +26,6 @@ import YouTube from './YouTube.astro';
         </figure>
       ))}
     </div>
-    <div class="shorts">
-      {industry.shorts.map((v) => (
-        <figure>
-          <YouTube id={v.id} title={v.title} vertical />
-          <figcaption class="muted">{v.title} <span>(short: Dexterity)</span></figcaption>
-        </figure>
-      ))}
-    </div>
   </div>
 </section>
 <style>
@@ -49,8 +41,6 @@ import YouTube from './YouTube.astro';
   .patent { font-size: .95rem; }
   .skills { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem; margin: 1rem 0 2rem; }
   .videos { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
-  .shorts { display: flex; flex-wrap: wrap; gap: 1.25rem; margin-top: 1.25rem; }
-  .shorts figure { flex: 0 1 240px; }
   .videos .wide { grid-column: 1 / -1; }
   figure { margin: 0; }
   figcaption { font-size: .88rem; margin-top: .4rem; }
@@ -58,6 +48,5 @@ import YouTube from './YouTube.astro';
   @media (max-width: 720px) {
     .roles { text-align: left; }
     .videos { grid-template-columns: 1fr; }
-    .shorts figure { flex: 1 1 140px; }
   }
 </style>
