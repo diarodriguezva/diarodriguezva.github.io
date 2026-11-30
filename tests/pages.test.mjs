@@ -71,3 +71,8 @@ test('the IROS 2023 jumping paper embeds its YouTube video', () => {
   assert.match(h, /data-id="c28JY6ia6b4"/);
   assert.ok(existsSync('public/yt/c28JY6ia6b4.jpg'), 'thumbnail missing');
 });
+
+test('the IROS 2023 jumping paper does not link its project page', () => {
+  const h = readFileSync('dist/papers/wheeled-legged-jumping/index.html', 'utf8');
+  assert.doesNotMatch(h, /~hosseini\/iros2023/);
+});

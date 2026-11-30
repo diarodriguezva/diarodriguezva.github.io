@@ -10,9 +10,6 @@ year: 2023
 type: conference
 pdf: https://www.ais.uni-bonn.de/papers/IROS_2023_Hosseini.pdf
 doi: 10.1109/iros55552.2023.10341824
-links:
-  - label: Project page
-    url: https://www.ais.uni-bonn.de/~hosseini/iros2023
 image: /papers/wheeled-legged-jumping/figure.jpg
 teaser: /papers/wheeled-legged-jumping/teaser.jpg
 video:
