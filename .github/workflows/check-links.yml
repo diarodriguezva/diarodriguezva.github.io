@@ -1,0 +1,24 @@
+name: Check links
+
+# Weekly check that every paper PDF and external link still works (most PDFs are hosted by the
+# University of Bonn). A failing run sends GitHub's usual failed-workflow email.
+on:
+  schedule:
+    - cron: '17 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm run links

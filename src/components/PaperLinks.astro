@@ -1,0 +1,21 @@
+---
+import type { Paper } from '../lib/papers';
+interface Props { paper: Paper; compact?: boolean }
+const { paper, compact = false } = Astro.props;
+const d = paper.data;
+const links = [
+  d.pdf && { label: 'PDF', url: d.pdf },
+  d.doi && { label: 'DOI', url: `https://doi.org/${d.doi}` },
+  ...(compact ? [] : d.links ?? []),
+  compact && (d.video || d.talk) && { label: 'Video', url: `/papers/${paper.id}/#video` },
+].filter(Boolean) as { label: string; url: string }[];
+---
+{links.length > 0 && (
+  <ul class:list={['links', { compact }]}>
+    {links.map((l) => <li><a class="btn" href={l.url}>{l.label}</a></li>)}
+  </ul>
+)}
+<style>
+  .links { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+  .compact .btn { padding: .1rem .6rem; font-size: .8rem; }
+</style>

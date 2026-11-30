@@ -1,0 +1,13 @@
+---
+interface Props { src: string; title: string; loop?: boolean }
+const { src, title, loop = false } = Astro.props;
+const poster = src.replace(/\.mp4$/, '.jpg');
+---
+{loop ? (
+  <video class="vid" src={src} poster={poster} autoplay muted loop playsinline preload="none" aria-label={title}></video>
+) : (
+  <video class="vid" src={src} poster={poster} controls playsinline preload="none" aria-label={title}></video>
+)}
+<style>
+  .vid { width: 100%; border-radius: var(--radius); background: #000; aspect-ratio: 16 / 9; object-fit: cover; }
+</style>

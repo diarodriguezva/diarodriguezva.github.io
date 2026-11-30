@@ -1,0 +1,23 @@
+---
+interface Props { bibtex: string }
+const { bibtex } = Astro.props;
+---
+<div class="bib">
+  <button type="button" class="btn copy">Copy BibTeX</button>
+  <pre class="card">{bibtex}</pre>
+</div>
+<script>
+  for (const b of document.querySelectorAll<HTMLElement>('.bib')) {
+    const btn = b.querySelector('button')!;
+    btn.addEventListener('click', async () => {
+      await navigator.clipboard.writeText(b.querySelector('pre')!.textContent ?? '');
+      btn.textContent = 'Copied';
+      setTimeout(() => (btn.textContent = 'Copy BibTeX'), 1500);
+    });
+  }
+</script>
+<style>
+  .bib { position: relative; }
+  .copy { position: absolute; top: .6rem; right: .6rem; font-size: .8rem; padding: .25rem .7rem; }
+  pre { margin: 0; padding: 1rem; padding-top: 2.6rem; overflow-x: auto; font: .82rem/1.5 var(--mono); white-space: pre; }
+</style>

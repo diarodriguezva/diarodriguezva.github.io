@@ -1,0 +1,31 @@
+---
+import { awards, education } from '../data/profile';
+---
+<section id="awards">
+  <div class="wrap two">
+    <div>
+      <h2>Awards</h2>
+      <ul class="list">
+        {awards.map((a) => (
+          <li><span class="when muted">{a.year}</span><span>{a.paper ? <a href={`/papers/${a.paper}/`}>{a.text}</a> : a.text}</span></li>
+        ))}
+      </ul>
+    </div>
+    <div>
+      <h2>Education</h2>
+      <ul class="list">
+        {education.map((e) => (
+          <li><span class="when muted">{e.period}</span><span><strong>{e.degree}</strong><br />{e.school}<br /><span class="muted">{e.note}</span></span></li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+<style>
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+  .list { list-style: none; padding: 0; margin: 0; }
+  .list li { display: grid; grid-template-columns: 6.5rem 1fr; gap: .75rem; padding: .55rem 0; border-top: 1px solid var(--border); font-size: .95rem; }
+  .list li:first-child { border-top: 0; }
+  .when { font-variant-numeric: tabular-nums; }
+  @media (max-width: 820px) { .two { grid-template-columns: 1fr; gap: 1rem; } }
+</style>

@@ -1,0 +1,55 @@
+---
+import { highlights, research } from '../data/profile';
+import { allPapers } from '../lib/papers';
+import YouTube from './YouTube.astro';
+import Video from './Video.astro';
+
+const papers = new Map((await allPapers()).map((p) => [p.id, p.data]));
+---
+<section id="highlights">
+  <div class="wrap">
+    <h2>Research</h2>
+    <ul class="roles">
+      {research.map((r) => <li><strong>{r.title}</strong> <span class="muted">· {r.period}</span></li>)}
+    </ul>
+    <div class="cards">
+      {highlights.map((h) => (
+        <article class="card">
+          {h.media.loop ? <Video src={h.media.loop} title={h.title} loop /> : <YouTube id={h.media.youtube!} title={h.title} />}
+          <div class="body">
+            <h3>{h.title}</h3>
+            <p>{h.text}</p>
+            <p class="refs">
+              {h.papers.map((slug) => <a class="badge" href={`/papers/${slug}/`}>{papers.get(slug)!.venueShort}</a>)}
+            </p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+<script>
+  // Play muted highlight loops only while visible.
+  const vids = document.querySelectorAll<HTMLVideoElement>('#highlights video[loop]');
+  const io = new IntersectionObserver((es) =>
+    es.forEach((e) => {
+      const v = e.target as HTMLVideoElement;
+      if (e.isIntersecting && !matchMedia('(prefers-reduced-motion: reduce)').matches) v.play().catch(() => {});
+      else v.pause();
+    }),
+  );
+  vids.forEach((v) => { v.removeAttribute('autoplay'); io.observe(v); });
+</script>
+<style>
+  .roles { list-style: none; padding: 0; margin: 0 0 1.75rem; }
+  .roles li { margin: .2rem 0; }
+  .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
+  .card { overflow: hidden; }
+  .card :global(.vid), .card :global(.yt) { border-radius: 0; }
+  .body { padding: 1rem 1.1rem 1.1rem; }
+  h3 { font-size: 1.08rem; margin: 0 0 .4rem; }
+  .body p { margin: 0 0 .6rem; font-size: .95rem; }
+  .refs { display: flex; flex-wrap: wrap; gap: .35rem; }
+  .refs a { text-decoration: none; }
+  @media (max-width: 720px) { .cards { grid-template-columns: 1fr; } }
+</style>

@@ -1,0 +1,32 @@
+---
+import { person } from '../data/profile';
+---
+<header class="hero wrap">
+  <img class="photo" src="/img/profile.jpg" alt="Portrait of Diego Rodriguez" width="320" height="320" />
+  <div>
+    <h1>{person.name}<span class="muted">, {person.suffix}</span></h1>
+    <p class="role">{person.role} <span class="muted">· {person.location}</span></p>
+    <p class="focus">{person.focus}</p>
+    <p class="summary">{person.summary}</p>
+    <ul class="actions">
+      <li><a class="btn primary" href="/cv.pdf">Download CV</a></li>
+      <li><a class="btn" href={`mailto:${person.email}`}>Email</a></li>
+      <li><a class="btn" href={person.links.linkedin}>LinkedIn</a></li>
+      <li><a class="btn" href={person.links.scholar}>Google Scholar</a></li>
+      <li><a class="btn" href={person.links.github}>GitHub</a></li>
+    </ul>
+  </div>
+</header>
+<style>
+  .hero { display: grid; grid-template-columns: 200px 1fr; gap: 2.5rem; align-items: center; padding-top: 4rem; padding-bottom: 3rem; }
+  .photo { width: 200px; height: 200px; border-radius: 50%; object-fit: cover; border: 1px solid var(--border); }
+  h1 { font-size: clamp(2rem, 5vw, 2.8rem); margin: 0 0 .4rem; }
+  .role { font-size: 1.2rem; font-weight: 600; margin: 0; }
+  .focus { color: var(--accent); font-weight: 500; margin: .35rem 0 1rem; }
+  .summary { max-width: 44rem; margin: 0 0 1.25rem; }
+  .actions { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+  @media (max-width: 720px) {
+    .hero { grid-template-columns: 1fr; gap: 1.25rem; padding-top: 2.5rem; }
+    .photo { width: 120px; height: 120px; }
+  }
+</style>

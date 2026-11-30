@@ -1,0 +1,86 @@
+---
+import Base from '../../layouts/Base.astro';
+import Authors from '../../components/Authors.astro';
+import PaperLinks from '../../components/PaperLinks.astro';
+import YouTube from '../../components/YouTube.astro';
+import Video from '../../components/Video.astro';
+import CopyBib from '../../components/CopyBib.astro';
+import { allPapers, TYPE_LABEL, type Paper } from '../../lib/papers';
+import { render } from 'astro:content';
+
+export async function getStaticPaths() {
+  return (await allPapers()).map((paper) => ({ params: { slug: paper.id }, props: { paper } }));
+}
+
+const { paper } = Astro.props as { paper: Paper };
+const d = paper.data;
+const { Content } = await render(paper);
+const figure = d.image ?? d.teaser;
+const hasVideo = Boolean(d.video || d.talk);
+const description = `${d.authors.join(', ')}. ${d.venueShort}.`;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ScholarlyArticle',
+  headline: d.title,
+  author: d.authors.map((name) => ({ '@type': 'Person', name })),
+  datePublished: String(d.year),
+  isPartOf: d.venue,
+  ...(d.doi && { sameAs: `https://doi.org/${d.doi}` }),
+  ...(figure && { image: new URL(figure, Astro.site).href }),
+};
+---
+<Base title={`${d.title} · Diego Rodriguez`} description={description} image={figure} jsonLd={jsonLd}>
+  <main class="wrap paper">
+    <nav><a href="/#publications">← All publications</a></nav>
+    <header>
+      <p class="kicker">
+        <span class="badge">{d.venueShort}</span>
+        <span class="muted">{TYPE_LABEL[d.type]}</span>
+        {d.award && <span class="badge award">{d.award}</span>}
+      </p>
+      <h1>{d.title}</h1>
+      <p class="authors"><Authors authors={d.authors} /></p>
+      <p class="muted venue">{d.venue}, {d.year}</p>
+      <PaperLinks paper={paper} />
+    </header>
+
+    {figure && <img class="figure card" src={figure} alt={`Figure from “${d.title}”`} />}
+
+    {hasVideo && (
+      <section id="video" class="media">
+        <h2>Video</h2>
+        <div class="grid">
+          {d.video?.youtube && <YouTube id={d.video.youtube} title={d.title} />}
+          {d.video?.file && <Video src={d.video.file} title={d.title} />}
+          {d.talk?.youtube && <YouTube id={d.talk.youtube} title={`Talk: ${d.title}`} />}
+          {d.talk?.file && <div><Video src={d.talk.file} title={`Talk: ${d.title}`} /><p class="muted cap">Conference talk</p></div>}
+        </div>
+      </section>
+    )}
+
+    <section>
+      <h2>Abstract</h2>
+      <div class="abstract"><Content /></div>
+    </section>
+
+    <section>
+      <h2>Cite</h2>
+      <CopyBib bibtex={d.bibtex} />
+    </section>
+  </main>
+</Base>
+<style>
+  .paper { padding-top: 1.5rem; padding-bottom: 4rem; max-width: 52rem; }
+  nav { font-size: .95rem; }
+  header { padding: 1.5rem 0 1.25rem; }
+  .kicker { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; margin: 0 0 .75rem; font-size: .9rem; }
+  h1 { font-size: clamp(1.6rem, 4vw, 2.3rem); margin: 0 0 .75rem; }
+  .authors { margin: 0 0 .25rem; font-size: 1.05rem; }
+  .venue { margin: 0 0 1rem; }
+  .figure { width: 100%; margin: .5rem 0 1rem; background: #fff; padding: .5rem; }
+  section { padding: 2rem 0 0; border-top: 0; }
+  h2 { font-size: 1.25rem; }
+  .grid { display: grid; gap: 1rem; }
+  .cap { font-size: .85rem; margin: .3rem 0 0; }
+  .abstract { font-size: 1.02rem; }
+</style>
