@@ -15,6 +15,8 @@ links:
     url: https://www.ais.uni-bonn.de/~hosseini/iros2023
 image: /papers/wheeled-legged-jumping/figure.jpg
 teaser: /papers/wheeled-legged-jumping/teaser.jpg
+video:
+  youtube: c28JY6ia6b4
 bibtex: |-
   @inproceedings{Hosseini2023,
     Author     = {Hosseini, Mojtaba and Rodriguez, Diego and Behnke, Sven},

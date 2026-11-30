@@ -65,3 +65,9 @@ test('hidden publications are really hidden (author display rules must not overr
     + readFileSync('dist/index.html', 'utf8');
   assert.match(css, /\[hidden\]\{display:none!important\}/);
 });
+
+test('the IROS 2023 jumping paper embeds its YouTube video', () => {
+  const h = readFileSync('dist/papers/wheeled-legged-jumping/index.html', 'utf8');
+  assert.match(h, /data-id="c28JY6ia6b4"/);
+  assert.ok(existsSync('public/yt/c28JY6ia6b4.jpg'), 'thumbnail missing');
+});
