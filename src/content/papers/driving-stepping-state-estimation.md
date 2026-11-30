@@ -16,6 +16,8 @@ links:
     url: https://arxiv.org/abs/2211.11390
 image: /papers/driving-stepping-state-estimation/figure.jpg
 teaser: /papers/driving-stepping-state-estimation/teaser.jpg
+video:
+  file: /papers/driving-stepping-state-estimation/video.mp4
 bibtex: |-
   @inproceedings{Hosseini2022,
     Author     = {Hosseini, Mojtaba and Rodriguez, Diego and Behnke, Sven},
