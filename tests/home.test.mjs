@@ -15,12 +15,12 @@ test('home embeds the three chosen Dexterity videos', () => {
   for (const id of ['upHFSRLDtXI', 'cNbGmvtKjuM', 'UCvhvibpInY']) assert.match(home(), new RegExp(`data-id="${id}"`));
 });
 
-test('home links to CV, Scholar, LinkedIn, GitHub and email', () => {
+test('home links to CV, Scholar, LinkedIn and email, not GitHub', () => {
   const h = home();
   assert.match(h, /href="\/cv\.pdf"/);
   assert.match(h, /scholar\.google\.com\/citations\?user=Ak03SKAAAAAJ/);
   assert.match(h, /linkedin\.com\/in\/dr-diego-rodriguez/);
-  assert.match(h, /github\.com\/diarodriguezva/);
+  assert.doesNotMatch(h, /github\.com\/diarodriguezva/);
   assert.match(h, /href="mailto:diarodriguezva@gmail\.com"/);
 });
 

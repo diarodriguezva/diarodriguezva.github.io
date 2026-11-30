@@ -12,7 +12,6 @@ export const person = {
   links: {
     scholar: 'https://scholar.google.com/citations?user=Ak03SKAAAAAJ',
     linkedin: 'https://www.linkedin.com/in/dr-diego-rodriguez',
-    github: 'https://github.com/diarodriguezva',
   },
 };
 
