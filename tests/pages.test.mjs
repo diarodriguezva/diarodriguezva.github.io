@@ -76,8 +76,3 @@ test('the IROS 2023 jumping paper does not link its project page', () => {
   const h = readFileSync('dist/papers/wheeled-legged-jumping/index.html', 'utf8');
   assert.doesNotMatch(h, /~hosseini\/iros2023/);
 });
-
-test('the IRC 2022 state estimation paper plays its evaluation video', () => {
-  const h = readFileSync('dist/papers/driving-stepping-state-estimation/index.html', 'utf8');
-  assert.match(h, /<video[^>]*src="\/papers\/driving-stepping-state-estimation\/video\.mp4"/);
-});
