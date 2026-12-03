@@ -15,7 +15,7 @@ rm -f cv.pdf cv.aux cv.bbl cv.bcf cv.run.xml
 sed -i '/\\faPhone/d' cv.tex
 sed -i -E 's/(\\faMapMarker\} & \\small )[^(\\]*(\(|\\\\)/\1San Francisco Bay Area, California, USA \2/' cv.tex
 # Add the website after the Google Scholar line.
-sed -i -E 's|^(\s*)(\{\\small\\textcolor\{symbolcolor\}\\faGraduationCap\}.*)$|\1\2\n\1{\\small\\textcolor{symbolcolor}\\faGlobe} \& \\small \\href{https://diarodriguezva.github.io}{\\color{linkcolor}diarodriguezva.github.io}\\\\|' cv.tex
+grep -q "diarodriguezva.github.io" cv.tex || sed -i -E 's|^(\s*)(\{\\small\\textcolor\{symbolcolor\}\\faGraduationCap\}.*)$|\1\2\n\1{\\small\\textcolor{symbolcolor}\\faGlobe} \& \\small \\href{https://diarodriguezva.github.io}{\\color{linkcolor}diarodriguezva.github.io}\\\\|' cv.tex
 grep -q 'diarodriguezva.github.io' cv.tex || { echo "website line not added" >&2; exit 1; }
 grep -q 'San Francisco Bay Area' cv.tex || { echo "location line not rewritten" >&2; exit 1; }
 grep -q '\\faPhone' cv.tex && { echo "phone line still present" >&2; exit 1; }

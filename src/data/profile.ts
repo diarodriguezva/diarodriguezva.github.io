@@ -7,7 +7,7 @@ export const person = {
   location: 'San Francisco Bay Area',
   focus: 'Robot manipulation · Deep reinforcement learning · 3D perception · Humanoid robots',
   summary:
-    'I design and build robotic systems, from the first research idea to robots that work in production. At Dexterity, I have built the autonomy of logistics manipulation robots: first the grasp planning, motion planning and trajectory optimization stack that moves them, then the deep reinforcement learning policies and transformer-based 3D perception that decide what they do. Before that, I spent six years in humanoid robotics research and led the team that won the RoboCup humanoid league three years in a row.',
+    'I am a robotics researcher and engineer: I develop new methods for robot learning, planning and control, and build them into robots that work in production. At Dexterity, I have developed the methods behind the autonomy of logistics manipulation robots: first the grasp planning, motion planning and trajectory optimization stack that moves them, then the deep reinforcement learning policies and transformer-based 3D perception that decide what they do. Before that, I spent six years in humanoid robotics research and led the team that won the RoboCup humanoid league three years in a row.',
   email: 'diarodriguezva@gmail.com',
   links: {
     scholar: 'https://scholar.google.com/citations?user=Ak03SKAAAAAJ',
@@ -25,13 +25,13 @@ export const industry = {
     { title: 'Robotics Control Researcher', period: 'May 2022 – Mar 2024' },
   ],
   intro:
-    'Full-stack autonomous manipulation for logistics robots: truck loading and unloading and air cargo, spanning perception, decision making and motion generation.',
+    'Research and development of full-stack autonomy for logistics manipulation robots: truck loading and unloading and air cargo, spanning perception, decision making and motion generation.',
   bullets: [
     'Led cross-functional projects from research prototype to deployment on robot fleets at customer sites.',
-    'Created the full grasp planning, motion planning and trajectory optimization stack that generates the robots’ motions.',
-    'Developed a deep reinforcement learning policy for robotic packing: massively parallel GPU simulation, a transformer actor-critic trained with PPO, evaluation in an independent physics simulator, and deployment on the real robots.',
-    'Developed a transformer-based multi-view 3D perception model that fuses detections from several RGB-D cameras into a consistent set of objects, running in real time on the robot.',
-    'Developed a learned vision-based policy that decides which object to manipulate next in cluttered, partially collapsed scenes.',
+    'Designed and implemented the full grasp planning, motion planning and trajectory optimization stack that generates the robots’ motions.',
+    'Formulated robotic packing as a reinforcement learning problem and designed a transformer actor-critic policy for it, trained with PPO in massively parallel GPU simulation, evaluated in an independent physics simulator and deployed on the real robots.',
+    'Designed and trained a transformer-based multi-view 3D perception model that fuses detections from several RGB-D cameras into a consistent set of objects, running in real time on the robot.',
+    'Designed and trained a vision-based policy that decides which object to manipulate next in cluttered, partially collapsed scenes.',
   ],
   skills: ['Deep RL', 'Transformers', '3D Perception', 'Motion Planning', 'Grasp Planning', 'Trajectory Optimization', 'C++', 'Python'],
   videos: [
